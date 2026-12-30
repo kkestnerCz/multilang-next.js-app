@@ -1,13 +1,17 @@
-Simple yet responsive [Next.js](https://nextjs.org/) app. Iam using react-i18next for translation. You can see some basic work with MUI, next.js routing with next/link and simple example how to handle robots.txt
+# Multilingual Next.js app
 
-## Getting Started
+A small responsive [Next.js](https://nextjs.org/) app in Czech, English and Mongolian. It shows:
 
-First, run the development server:
+- translations with next-i18next, in `public/locales`
+- a language switch that keeps you on the same page
+- a `robots.txt` generated from the list of languages
+- Material UI components
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).

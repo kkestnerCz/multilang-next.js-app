@@ -1,7 +1,8 @@
 {
-    "hp": "nějáký obsah homepage",
+    "hp": "nějaký obsah homepage",
     "footer": "Patička v češtině",
+    "menuHome": "Domů",
     "menu1": "Přeložená komponenta",
     "menu2": "Přeložená stránka",
-    "menu3": "Localizace robots.txt"
+    "menu3": "Lokalizace robots.txt"
 }

@@ -1,32 +1,23 @@
-const Robots = () => {}
+// Search engines may read only the default language,
+// the other languages are here just as an example of custom rules.
+const createRobots = (locales, defaultLocale) =>
+  [
+    'User-agent: *',
+    'Allow: /',
+    ...locales
+      .filter((locale) => locale !== defaultLocale)
+      .map((locale) => `Disallow: /${locale}`),
+    '',
+  ].join('\n')
 
-export const getServerSideProps = async ({ res, locales }) => {
-    let locs = locales.map((locale) => {
-        // or some custom logic
-        if (locale !== 'cs') return `\t Disallow /${locale}`
-    })
+export const getServerSideProps = async ({ res, locales, defaultLocale }) => {
+  res.setHeader('Content-Type', 'text/plain')
+  res.write(createRobots(locales, defaultLocale))
+  res.end()
 
-    const disAllow = () => {
-        return locs
-    }
-
-    const robots = `
-    \t User-agent: Googlebot
-    \t Disallow: /nogooglebot/
-    
-    \t User-agent: *
-    \t Allow: /
-    ${disAllow().join('\n')}
-    `;
-
-
-    res.setHeader("Content-Type", "text/plain")
-    res.write(robots)
-    res.end()
-
-  return {
-    props: {},
-  }
+  return { props: {} }
 }
 
-export default Robots
+export default function Robots() {
+  return null
+}

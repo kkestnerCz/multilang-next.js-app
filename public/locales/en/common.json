@@ -1,6 +1,7 @@
 {
     "hp": "some homepage stuff",
     "footer": "footer in English",
+    "menuHome": "Home",
     "menu1": "Translated component",
     "menu2": "Translated page",
     "menu3": "localized robots.txt"

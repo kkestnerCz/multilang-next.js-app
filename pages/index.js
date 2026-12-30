@@ -25,6 +25,6 @@ export default function Index() {
 
 export const getStaticProps = async ({ locale }) => ({
   props: {
-    ...await serverSideTranslations(locale, ['common', 'main']),
+    ...await serverSideTranslations(locale, ['common']),
   }
 })

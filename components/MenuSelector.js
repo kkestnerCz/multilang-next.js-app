@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/router'
 import { useTranslation } from 'react-i18next'
 
 // MUI
@@ -9,47 +9,51 @@ import SpeedDialAction from '@mui/material/SpeedDialAction'
 
 // MUI icons
 import AutoStoriesIcon from '@mui/icons-material/AutoStories'
+import HomeIcon from '@mui/icons-material/Home'
+import SmartToyIcon from '@mui/icons-material/SmartToy'
 import TimelineIcon from '@mui/icons-material/Timeline'
 import TextSnippetIcon from '@mui/icons-material/TextSnippet'
 
-
-export default function MenuSelector({isSm}) {
+export default function MenuSelector({ isSm }) {
+  const router = useRouter()
   const { t } = useTranslation('common')
   const [open, setOpen] = useState(false)
-  const handleOpen = () => setOpen(true)
-  const handleClose = () => setOpen(false)
 
   const actions = [
-    { icon: <Link href="/component" passHref><TimelineIcon /></Link>, name: <Box sx={{whiteSpace: 'pre'}}>{t('menu1')}</Box> },
-    { icon: <Link href="/page" passHref><TextSnippetIcon /></Link>, name: <Box sx={{whiteSpace: 'pre'}}>translated page</Box> },
-    { icon: <Link href="/robots.txt"><a target="_blank"><Box sx={{display: 'flex', alighnItems: 'center'}}><TextSnippetIcon /></Box></a></Link>, name: <Box sx={{whiteSpace: 'pre'}}>localized robots.txt</Box> }
+    { icon: <HomeIcon />, name: t('menuHome'), onSelect: () => router.push('/') },
+    { icon: <TimelineIcon />, name: t('menu1'), onSelect: () => router.push('/component') },
+    { icon: <TextSnippetIcon />, name: t('menu2'), onSelect: () => router.push('/page') },
+    { icon: <SmartToyIcon />, name: t('menu3'), onSelect: () => window.open('/robots.txt', '_blank', 'noopener') },
   ]
 
-  return (  
+  return (
     <SpeedDial
-      ariaLabel="SpeedDial controlled open example"
+      ariaLabel="Menu"
       sx={{ position: 'absolute', right: isSm ? 'unset' : 85, left: isSm ? 0 : 'unset' }}
-      icon={<AutoStoriesIcon fontSize={isSm ? 'small' : 'medium'}/>}
-      onClose={handleClose}
-      onOpen={handleOpen}
+      icon={<AutoStoriesIcon fontSize={isSm ? 'small' : 'medium'} />}
+      onClose={() => setOpen(false)}
+      onOpen={() => setOpen(true)}
       open={open}
-      direction='down'
+      direction="down"
       FabProps={{
-          size: isSm ? 'small' : 'large',
-          sx: {
+        size: isSm ? 'small' : 'large',
+        sx: {
+          bgcolor: 'secondary.main',
+          '&:hover': {
             bgcolor: 'secondary.main',
-            '&:hover': {
-              bgcolor: 'secondary.main',
-            }
-          }
-        }}
+          },
+        },
+      }}
     >
-      {actions.map((action, index) => (
+      {actions.map(({ icon, name, onSelect }) => (
         <SpeedDialAction
-          key={index}
-          icon={action.icon}
-          tooltipTitle={action.name}
-          onClick={handleClose}
+          key={name}
+          icon={icon}
+          tooltipTitle={<Box sx={{ whiteSpace: 'pre' }}>{name}</Box>}
+          onClick={() => {
+            setOpen(false)
+            onSelect()
+          }}
           tooltipOpen
           tooltipPlacement={isSm ? 'right' : 'left'}
         />
